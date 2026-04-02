@@ -1,12 +1,16 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { HeaderComponent } from './header';
+import { BodyComponent } from './body';
+import { FooterComponent } from './footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [HeaderComponent,BodyComponent,FooterComponent],
+  template: `
+    <app-header></app-header>
+    <app-body></app-body>
+    <app-footer></app-footer>
+  `
 })
-export class App {
-  protected readonly title = signal('my-first-app');
-}
+export class App {}

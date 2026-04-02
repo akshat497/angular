@@ -1,0 +1,43 @@
+<h1>{{ title }}</h1>
+<button (click)="changeTitle()">Change Title</button>
+<!-- <h2>User Profile</h2>
+
+<label>Name:</label>
+<input [(ngModel)]="name" placeholder="Enter name">
+
+<br><br>
+
+<label>Email:</label>
+<input [(ngModel)]="email" placeholder="Enter email">
+
+<br><br>
+
+<h3>Live Preview</h3>
+<p>Name: {{ name }}</p>
+<p>Email: {{ email }}</p>
+
+<br>
+
+<button (click)="setDefaultName()">Set Default Name</button> -->
+
+
+<input type="text" placeholder="Enter name" [(ngModel)]="name" >
+<input type="email" placeholder="Enter email"  [(ngModel)]="email" >
+
+
+
+<h2>preview</h2>
+<h4>Name: {{name}}</h4>
+<h4>Email: {{email}}</h4>
+
+<p>welcome to my website</p>
+
+<p *ngIf="isLoggedIn">you are logged in</p>
+<p *ngIf="!isLoggedIn">you are not logged in</p>
+
+<!-- <p *ngIf="isLoggedIn else loggedOut" >you are logged in</p>
+<div #loggedOut>you are not logged in</div> -->
+
+<ul>
+  <li *ngFor ="let item of menuItems" >{{item}}</li>
+</ul>
