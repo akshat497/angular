@@ -1,5 +1,5 @@
-<h1>{{ title }}</h1>
-<button (click)="changeTitle()">Change Title</button>
+<h1 [ngClass]="isLoggedIn ? 'green' : 'red'">{{ title }}</h1>
+<button (click)="changeTitle($event)">Change Title</button>
 <!-- <h2>User Profile</h2>
 
 <label>Name:</label>
@@ -21,19 +21,20 @@
 <button (click)="setDefaultName()">Set Default Name</button> -->
 
 
-<input type="text" placeholder="Enter name" [(ngModel)]="name" >
+<input type="text" placeholder="Enter name" [(ngModel)]="name" (input)="onNameChange($event)" >
 <input type="email" placeholder="Enter email"  [(ngModel)]="email" >
 
-
-
+<input type="number" placeholder="Enter first number" [(ngModel)]="num1" >
+<input type="number" placeholder="Enter second number" [(ngModel)]="num2" >
+<button (click)="add(num1,num2)">Add</button>
 <h2>preview</h2>
 <h4>Name: {{name}}</h4>
 <h4>Email: {{email}}</h4>
 
 <p>welcome to my website</p>
 
-<p *ngIf="isLoggedIn">you are logged in</p>
-<p *ngIf="!isLoggedIn">you are not logged in</p>
+<p *ngIf="isLoggedIn" [ngClass]="'green'">you are logged in</p>
+<p *ngIf="!isLoggedIn" [ngClass]="'red'">you are not logged in</p>
 
 <!-- <p *ngIf="isLoggedIn else loggedOut" >you are logged in</p>
 <div #loggedOut>you are not logged in</div> -->

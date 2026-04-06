@@ -11,15 +11,26 @@ import { FormsModule } from '@angular/forms';
 })
 export class HeaderComponent {
   title = 'My Header';
-
+  num1=0;
+  num2=0;
   name="";
   email="";
-  isLoggedIn=false;
+  isLoggedIn=true;
 
   menuItems=["Home","About","Contact","Services","Blog"];
 
-  changeTitle() {
-    this.title = 'Title Changed';
+  changeTitle(event:Event) {
+   alert("Title changed!");
+   console.log("Event:", event);
+   this.title="New Header Title";
+  }
+  onNameChange(event:any){
+    console.log("Name changed:", event);
+    console.log("Name changed:", event.target.value);
+  }
+
+  add(a:number,b:number){
+    alert("Sum: "+(a+b));
   }
 
 
